@@ -1,6 +1,7 @@
 package com.example.hangman.controlador;
 
 import com.example.hangman.modelo.Partida;
+import com.example.hangman.modelo.RepositorioHistorial;
 import com.example.hangman.modelo.RepositorioPalabras;
 import com.example.hangman.modelo.ResultadoJugada;
 import javafx.fxml.FXML;
@@ -17,6 +18,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class HangmanController {
     private static final Path ARCHIVO_PALABRAS = Path.of("palabras.txt");
+    private static final Path ARCHIVO_HISTORIAL = Path.of("historial.txt");
 
     @FXML
     private TextField nombreField;
@@ -34,11 +36,13 @@ public class HangmanController {
     private ListView<String> historialLista;
 
     private RepositorioPalabras repositorioPalabras;
+    private RepositorioHistorial repositorioHistorial;
     private Partida partidaActual;
 
     @FXML
     private void initialize() {
         repositorioPalabras = new RepositorioPalabras(ARCHIVO_PALABRAS);
+        repositorioHistorial = new RepositorioHistorial(ARCHIVO_HISTORIAL);
         historialLista.setPlaceholder(new Label("No hay partidas guardadas."));
     }
 
@@ -102,8 +106,23 @@ public class HangmanController {
     }
 
     private void finalizarPartida(String mensaje) {
+        // Se llama una sola vez: solo la jugada que produce VICTORIA o DERROTA.
         nombreField.setDisable(false);
+        try {
+            repositorioHistorial.agregar(partidaActual.comoLineaHistorial());
+        } catch (IOException e) {
+            mensaje += "\nNo se pudo guardar el historial: " + e.getMessage();
+        }
         mostrarMensaje(mensaje);
+    }
+
+    @FXML
+    private void verHistorial() {
+        try {
+            historialLista.getItems().setAll(repositorioHistorial.leer());
+        } catch (IOException e) {
+            mostrarMensaje("No se pudo leer historial.txt: " + e.getMessage());
+        }
     }
 
     private void dibujarCasillas() {

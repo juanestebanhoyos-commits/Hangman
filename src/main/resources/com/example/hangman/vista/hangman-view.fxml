@@ -37,7 +37,7 @@
             <padding>
                 <Insets top="12.0"/>
             </padding>
-            <Button fx:id="verHistorialButton" text="Ver historial"/>
+            <Button fx:id="verHistorialButton" text="Ver historial" onAction="#verHistorial"/>
             <ListView fx:id="historialLista" prefHeight="140.0"/>
         </VBox>
     </bottom>
