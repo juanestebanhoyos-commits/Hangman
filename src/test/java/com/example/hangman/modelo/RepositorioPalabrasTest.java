@@ -41,4 +41,12 @@ class RepositorioPalabrasTest {
 
         assertThrows(IOException.class, () -> new RepositorioPalabras(archivo).leer());
     }
+
+    @Test
+    void rutaQueNoEsArchivoLanzaIOException() throws IOException {
+        Path archivo = tempDir.resolve("palabras.txt");
+        Files.createDirectory(archivo);
+
+        assertThrows(IOException.class, () -> new RepositorioPalabras(archivo).leer());
+    }
 }

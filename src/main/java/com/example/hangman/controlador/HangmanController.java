@@ -4,6 +4,7 @@ import com.example.hangman.modelo.Partida;
 import com.example.hangman.modelo.RepositorioHistorial;
 import com.example.hangman.modelo.RepositorioPalabras;
 import com.example.hangman.modelo.ResultadoJugada;
+import com.example.hangman.modelo.ValidadorNombre;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
@@ -49,12 +50,9 @@ public class HangmanController {
     @FXML
     private void iniciarPartida() {
         String nombre = nombreField.getText().trim();
-        if (nombre.isEmpty()) {
-            mostrarMensaje("Escriba un nombre para iniciar la partida.");
-            return;
-        }
-        if (nombre.contains(",")) {
-            mostrarMensaje("El nombre no puede contener comas.");
+        String errorNombre = ValidadorNombre.error(nombre);
+        if (errorNombre != null) {
+            mostrarMensaje(errorNombre);
             return;
         }
 
@@ -142,7 +140,8 @@ public class HangmanController {
                     ? String.valueOf(partidaActual.getPalabra().charAt(i))
                     : "");
         }
-        intentosLabel.setText("Intentos restantes: " + partidaActual.getIntentosRestantes());
+        intentosLabel.setText("Intentos restantes: " + partidaActual.getIntentosRestantes()
+                + " de " + Partida.MAX_ERRORES);
     }
 
     private void mostrarMensaje(String texto) {

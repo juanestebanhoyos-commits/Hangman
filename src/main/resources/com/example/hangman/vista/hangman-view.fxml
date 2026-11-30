@@ -13,20 +13,24 @@
             fx:controller="com.example.hangman.controlador.HangmanController"
             stylesheets="@hangman.css" styleClass="raiz">
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="10.0">
-            <padding>
-                <Insets bottom="12.0"/>
-            </padding>
-            <Label text="Jugador:"/>
-            <TextField fx:id="nombreField" promptText="Escriba su nombre" HBox.hgrow="ALWAYS"/>
-            <Button fx:id="nuevaPartidaButton" text="Nueva partida" onAction="#iniciarPartida"/>
-        </HBox>
+        <VBox spacing="8.0">
+            <Label text="Hangman · El ahorcado" styleClass="titulo"/>
+            <HBox alignment="BOTTOM_LEFT" spacing="10.0">
+                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                    <Label text="Nombre del jugador"/>
+                    <TextField fx:id="nombreField" promptText="Escriba su nombre"/>
+                </VBox>
+                <Button fx:id="nuevaPartidaButton" text="Nueva partida" onAction="#iniciarPartida"/>
+            </HBox>
+        </VBox>
     </top>
 
     <center>
-        <VBox alignment="CENTER" spacing="18.0">
+        <VBox alignment="CENTER" spacing="14.0" styleClass="panel">
+            <Label text="Palabra secreta" styleClass="subtitulo"/>
             <HBox fx:id="cajasPalabra" alignment="CENTER" spacing="6.0" minHeight="60.0"/>
-            <Label fx:id="intentosLabel" text="Intentos restantes: 6" styleClass="intentos"/>
+            <Label text="Pulsa una letra en el teclado" styleClass="instruccion"/>
+            <Label fx:id="intentosLabel" text="Intentos restantes: 6 de 6" styleClass="intentos"/>
             <Label fx:id="mensajeLabel" text="Escriba su nombre y pulse Nueva partida."
                    wrapText="true" textAlignment="CENTER" styleClass="mensaje"/>
         </VBox>

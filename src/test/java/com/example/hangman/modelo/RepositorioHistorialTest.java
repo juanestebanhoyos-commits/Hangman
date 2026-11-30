@@ -4,10 +4,12 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class RepositorioHistorialTest {
@@ -31,5 +33,14 @@ class RepositorioHistorialTest {
         Path archivo = tempDir.resolve("historial.txt");
 
         assertTrue(new RepositorioHistorial(archivo).leer().isEmpty());
+    }
+
+    @Test
+    void noPuedeAgregarSiLaRutaEsUnDirectorio() throws IOException {
+        Path archivo = tempDir.resolve("historial.txt");
+        Files.createDirectory(archivo);
+        RepositorioHistorial repositorio = new RepositorioHistorial(archivo);
+
+        assertThrows(IOException.class, () -> repositorio.agregar("Sara,palabra,Victoria,2"));
     }
 }

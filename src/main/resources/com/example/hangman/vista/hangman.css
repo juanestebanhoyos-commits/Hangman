@@ -1,6 +1,31 @@
 .raiz {
     -fx-padding: 18;
-    -fx-background-color: #f7f7f7;
+    -fx-background-color: #eef1f3;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+}
+
+.titulo {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #243b4a;
+}
+
+.panel {
+    -fx-padding: 20;
+    -fx-background-color: white;
+    -fx-border-color: #c9d2d8;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.subtitulo {
+    -fx-font-size: 15px;
+    -fx-text-fill: #52616b;
+}
+
+.instruccion {
+    -fx-font-size: 13px;
+    -fx-text-fill: #6b7b85;
 }
 
 .casilla {
@@ -19,8 +44,35 @@
 .intentos {
     -fx-font-size: 14px;
     -fx-font-weight: bold;
+    -fx-text-fill: #243b4a;
 }
 
 .mensaje {
     -fx-font-size: 14px;
+    -fx-text-fill: #243b4a;
+}
+
+.button {
+    -fx-background-color: #2f6f8f;
+    -fx-text-fill: white;
+    -fx-background-radius: 4;
+    -fx-padding: 8 14;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #245a73;
+}
+
+.text-field {
+    -fx-padding: 7;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+    -fx-border-color: #b8c4cc;
+}
+
+.list-view {
+    -fx-background-radius: 4;
+    -fx-border-color: #c9d2d8;
+    -fx-border-radius: 4;
 }
