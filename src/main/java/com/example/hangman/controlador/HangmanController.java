@@ -90,8 +90,8 @@ public class HangmanController {
         actualizarTablero();
 
         switch (resultado) {
-            case ACIERTO -> mostrarMensaje("La letra '" + letra + "' está en la palabra.");
-            case FALLO -> mostrarMensaje("La letra '" + letra + "' no está. Intentos restantes: "
+            case ACIERTO -> mostrarMensaje("La Letra '" + letra + "' está en la palabra.");
+            case FALLO -> mostrarMensaje("La Letra '" + letra + "' no está. Intentos restantes: "
                     + partidaActual.getIntentosRestantes() + ".");
             case REPETIDA -> mostrarMensaje("La letra '" + letra + "' ya fue probada.");
             case INVALIDA -> mostrarMensaje("Entrada inválida: use una sola letra sin tildes.");

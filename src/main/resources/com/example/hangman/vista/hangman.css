@@ -1,78 +1,307 @@
+/* ==========================================================
+   Hangman · El ahorcado  —  tema "pizarra verde"
+   Paleta: verde bosque (fondo), dorado (acentos),
+           crema (tarjetas), azul (botones)
+   ========================================================== */
+
+/* ---------- Fondo general ---------- */
 .raiz {
-    -fx-padding: 18;
-    -fx-background-color: #eef1f3;
+    -fx-padding: 12 24 12 24;
+    -fx-background-color: radial-gradient(center 50% 30%, radius 90%, #0f6e41 0%, #075030 50%, #032f1b 100%);
     -fx-font-family: "Segoe UI", "Arial", sans-serif;
 }
 
+/* ---------- Encabezado ---------- */
 .titulo {
-    -fx-font-size: 22px;
+    -fx-font-family: "Georgia", "Palatino Linotype", "Cambria", serif;
+    -fx-font-size: 32px;
     -fx-font-weight: bold;
-    -fx-text-fill: #243b4a;
-}
-
-.panel {
-    -fx-padding: 20;
-    -fx-background-color: white;
-    -fx-border-color: #c9d2d8;
-    -fx-border-radius: 6;
-    -fx-background-radius: 6;
-}
-
-.subtitulo {
-    -fx-font-size: 15px;
-    -fx-text-fill: #52616b;
-}
-
-.instruccion {
-    -fx-font-size: 13px;
-    -fx-text-fill: #6b7b85;
-}
-
-.casilla {
-    -fx-min-width: 38;
-    -fx-min-height: 48;
-    -fx-alignment: center;
-    -fx-font-size: 22px;
-    -fx-font-weight: bold;
-    -fx-background-color: white;
-    -fx-border-color: #444444;
-    -fx-border-width: 1.5;
-    -fx-border-radius: 4;
-    -fx-background-radius: 4;
-}
-
-.intentos {
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #243b4a;
-}
-
-.mensaje {
-    -fx-font-size: 14px;
-    -fx-text-fill: #243b4a;
-}
-
-.button {
-    -fx-background-color: #2f6f8f;
     -fx-text-fill: white;
-    -fx-background-radius: 4;
-    -fx-padding: 8 14;
-    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 6, 0.3, 0, 3);
 }
 
-.button:hover {
-    -fx-background-color: #245a73;
+.titulo-acento {
+    -fx-font-family: "Georgia", "Palatino Linotype", "Cambria", serif;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f5c542;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 6, 0.3, 0, 3);
+}
+
+.separador-vertical {
+    -fx-background-color: #d9a93a;
+}
+
+.linea-titulo {
+    -fx-background-color: linear-gradient(to right, #d9a93a, #f5c542 50%, #d9a93a);
+}
+
+/* Logo de la horca (esquina del título) */
+.logo-horca {
+    -fx-fill: transparent;
+    -fx-stroke: #d9b24c;
+    -fx-stroke-width: 5;
+    -fx-stroke-line-cap: square;
+    -fx-stroke-line-join: miter;
+}
+
+.logo-muneco {
+    -fx-fill: transparent;
+    -fx-stroke: #f1d27a;
+    -fx-stroke-width: 3;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+/* ---------- Campo de nombre ---------- */
+.etiqueta {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
 }
 
 .text-field {
-    -fx-padding: 7;
-    -fx-background-radius: 4;
-    -fx-border-radius: 4;
-    -fx-border-color: #b8c4cc;
+    -fx-font-size: 15px;
+    -fx-padding: 7 12;
+    -fx-text-fill: #243127;
+    -fx-prompt-text-fill: #9a9788;
+    -fx-background-color: #fdf8ee;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: #e9dfc6;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 8;
+    -fx-effect: innershadow(gaussian, rgba(0, 0, 0, 0.12), 4, 0.2, 0, 1);
+}
+
+.text-field:focused {
+    -fx-border-color: #f5c542;
+    -fx-border-width: 2;
+    -fx-background-color: #fffcf4;
+    -fx-effect: dropshadow(gaussian, rgba(245, 197, 66, 0.55), 10, 0.25, 0, 0);
+}
+
+/* Mientras hay partida en curso el campo se deshabilita:
+   se mantiene legible en vez de verse apagado. */
+.text-field:disabled {
+    -fx-opacity: 1;
+    -fx-background-color: #f2ead7;
+    -fx-text-fill: #5b5b52;
+}
+
+/* ---------- Botones ---------- */
+.button {
+    -fx-background-color: linear-gradient(#2a74d8, #123f8d);
+    -fx-background-insets: 0;
+    -fx-background-radius: 9;
+    -fx-border-color: rgba(255, 255, 255, 0.22);
+    -fx-border-radius: 9;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 7 20;
+    -fx-graphic-text-gap: 12;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 9, 0.25, 0, 4);
+}
+
+.button:hover {
+    -fx-background-color: linear-gradient(#3a86ec, #1a4fa8);
+}
+
+.button:pressed {
+    -fx-background-color: linear-gradient(#123f8d, #1d5cc0);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 4, 0.2, 0, 1);
+}
+
+.button:focused {
+    -fx-border-color: #f5c542;
+    -fx-border-width: 1.5;
+}
+
+.button:disabled {
+    -fx-opacity: 0.55;
+}
+
+.icono-boton {
+    -fx-fill: white;
+}
+
+.icono-reloj {
+    -fx-fill: transparent;
+    -fx-stroke: white;
+    -fx-stroke-width: 2;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+/* ---------- Tarjeta del tablero ---------- */
+.panel {
+    -fx-padding: 10 22 10 22;
+    -fx-background-color: linear-gradient(#fffaf0, #f6ecd6);
+    -fx-background-radius: 20;
+    -fx-border-color: #e8b93f;
+    -fx-border-width: 3;
+    -fx-border-radius: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.4), 18, 0.2, 0, 6);
+}
+
+/* Marcas de agua (horca a la izquierda, "?" a la derecha) */
+.marca-horca {
+    -fx-fill: transparent;
+    -fx-stroke: #eadfc4;
+    -fx-stroke-width: 5;
+    -fx-stroke-line-cap: square;
+}
+
+.marca-muneco {
+    -fx-fill: transparent;
+    -fx-stroke: #eadfc4;
+    -fx-stroke-width: 3.5;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.marca-interrogante {
+    -fx-font-family: "Georgia", "Palatino Linotype", "Cambria", serif;
+    -fx-font-size: 96px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #eadfc4;
+}
+
+/* "Palabra secreta" como etiqueta verde con líneas doradas */
+.subtitulo {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-background-color: #0b3d24;
+    -fx-background-radius: 14;
+    -fx-padding: 3 22;
+}
+
+.linea-dorada {
+    -fx-background-color: #e8b93f;
+}
+
+.instruccion {
+    -fx-font-size: 15px;
+    -fx-text-fill: #6b6a60;
+}
+
+.separador-tablero {
+    -fx-background-color: #dccfae;
+}
+
+.intentos {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0b3d24;
+}
+
+.mensaje {
+    -fx-font-size: 15px;
+    -fx-text-fill: #2a2f2b;
+}
+
+/* Casillas de la palabra (las crea el controlador con la clase "casilla") */
+.casilla {
+    -fx-min-width: 42;
+    -fx-min-height: 48;
+    -fx-alignment: center;
+    -fx-font-family: "Georgia", "Palatino Linotype", "Cambria", serif;
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0b3d24;
+    -fx-background-color: #fffaf0;
+    -fx-background-radius: 9;
+    -fx-border-color: #0b3d24;
+    -fx-border-width: 2;
+    -fx-border-radius: 9;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 6, 0.2, 0, 3);
+}
+
+/* ---------- Historial ---------- */
+.tarjeta-historial {
+    -fx-background-color: #fdf8ee;
+    -fx-background-radius: 14;
+    -fx-border-color: #e8b93f;
+    -fx-border-width: 2.5;
+    -fx-border-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 12, 0.2, 0, 4);
+}
+
+.cabecera-historial {
+    -fx-background-color: #0b3d24;
+    -fx-background-radius: 11 11 0 0;
+    -fx-text-fill: #f5c542;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 16;
 }
 
 .list-view {
-    -fx-background-radius: 4;
-    -fx-border-color: #c9d2d8;
-    -fx-border-radius: 4;
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-control-inner-background: #fdf8ee;
+}
+
+.list-view:focused {
+    -fx-background-color: transparent;
+}
+
+.list-view .placeholder .label {
+    -fx-text-fill: #7b796b;
+    -fx-font-size: 15px;
+    -fx-font-style: italic;
+}
+
+.list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #1e2a22;
+    -fx-font-size: 15px;
+    -fx-padding: 6 16;
+    -fx-border-color: transparent transparent #e9e0ca transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.list-cell:odd {
+    -fx-background-color: transparent;
+}
+
+.list-cell:empty {
+    -fx-border-color: transparent;
+}
+
+.list-cell:filled:hover {
+    -fx-background-color: #f4ebd3;
+}
+
+.list-cell:filled:selected,
+.list-cell:filled:selected:focused {
+    -fx-background-color: #dcebd9;
+    -fx-text-fill: #0b3d24;
+}
+
+/* Barras de desplazamiento discretas */
+.list-view .scroll-bar:vertical,
+.list-view .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+
+.list-view .scroll-bar .thumb {
+    -fx-background-color: #cdbf9c;
+    -fx-background-radius: 6;
+}
+
+.list-view .scroll-bar .increment-button,
+.list-view .scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+.list-view .scroll-bar .increment-arrow,
+.list-view .scroll-bar .decrement-arrow {
+    -fx-padding: 0;
+    -fx-shape: " ";
 }
